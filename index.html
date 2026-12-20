@@ -1,26 +1,36 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nonograms Katana trackers</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@600&family=Alegreya+Sans:wght@400;700&display=swap">
+<meta name="description" content="Progress trackers for the Adventurers Guild in Nonograms Katana: Citadel collections, and Guild buildings and technologies.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:wght@600&family=Alegreya+Sans:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e6cfa6,#1b1714);--card:light-dark(#f8eedb,#2a2420);--ink:light-dark(#2a1a10,#f0e3cc);--mute:light-dark(#69503a,#bda88a);--red:light-dark(#7d1b22,#c8474d)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif}
-header{background:#0e0c0b;color:#f3e6cf;padding:28px 0 22px}
-.w{max-width:900px;margin:0 auto;padding:0 18px}
-h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
-h1{font-size:44px}h2{font-size:30px}
-header p{color:#c9b594;margin:8px 0 0}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:28px 18px 40px}
-a.c{display:block;background:var(--card);border-radius:8px;padding:18px 20px;color:inherit;text-decoration:none;border:2px solid transparent}
-a.c:hover,a.c:focus-visible{border-color:var(--red);outline:none}
-a.c p{margin:6px 0 0;color:var(--mute)}
-footer{color:var(--mute);font-size:15px;padding-bottom:40px}
+:root{color-scheme:light dark;--bg:light-dark(#e6cfa6,#1b1714);--card:light-dark(#f8eedb,#2a2420);--ink:light-dark(#2a1a10,#f0e3cc);--mute:light-dark(#69503a,#bda88a);--line:light-dark(#cdb083,#4a3f36);--red:light-dark(#7d1b22,#c8474d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+.w{width:100%;max-width:1040px;margin-inline:auto;padding-inline:20px}
+header{position:relative;color:#f3e6cf;background:#0e0c0b url(guild/map.webp) center 40%/cover;isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0e0c0bf2 0%,#0e0c0bd9 45%,#0e0c0b80 100%)}
+header .w{padding-block:64px 56px}
+h1{font-size:clamp(38px,6vw,60px)}
+header p{color:#d9c8a9;margin:12px 0 0;max-width:46ch;font-size:20px}
+main{flex:1;padding-block:44px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;align-content:start}
+.c{display:flex;flex-direction:column;background:var(--card);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 1px 0 var(--line),0 10px 24px -14px #2a1a1080;transition:transform .15s,box-shadow .15s}
+.c:hover,.c:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--red),0 14px 28px -14px #2a1a1099;outline:none}
+.c img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0e0c0b}
+.c div{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.c h2{font-size:32px}
+.c p{margin:0;color:var(--mute)}
+.c span{margin-top:auto;padding-top:8px;font-weight:700;color:var(--red)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+footer .w{padding-block:18px 26px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){.c{transition:none}.c:hover{transform:none}}
 </style></head><body>
-<header><div class="w"><h1>Nonograms Katana trackers</h1><p>Progress trackers for the Adventurers Guild. Each one saves your progress in your own browser.</p></div></header>
+<header><div class="w"><h1>Nonograms Katana trackers</h1><p>Progress trackers for the Adventurers Guild. Tick off what you have built, see what each next step costs, and get a shopping list for the rest.</p></div></header>
 <main class="w">
-<a class="c" href="citadel/"><h2>Citadel collections</h2><p>Every dungeon collection with its levels and prices, a 3D map of the Citadel, and a shopping list of what is left.</p></a>
-<a class="c" href="guild/"><h2>Guild buildings and technologies</h2><p>Every building level and technology with its price and requirements, on the territory map.</p></a>
+<a class="c" href="citadel/"><img src="citadel/cover.webp" alt="" width="800" height="400"><div><h2>Citadel collections</h2><p>Every dungeon collection with its levels and prices, on a 3D map of the Citadel.</p><span>Open the Citadel tracker →</span></div></a>
+<a class="c" href="guild/"><img src="guild/cover.webp" alt="" width="800" height="449"><div><h2>Guild buildings and technologies</h2><p>Every building level and technology with its price and requirements, on the territory map.</p><span>Open the Guild tracker →</span></div></a>
 </main>
-<footer class="w">Game data from the <a href="https://nonograms-katana.fandom.com/" style="color:inherit">Nonograms Katana Wiki</a> (CC BY-SA). Game pictures belong to ucdevs. This is a fan project, not made by or connected to ucdevs.</footer>
+<footer><div class="w">Progress is saved in your own browser. Game data from the <a href="https://nonograms-katana.fandom.com/">Nonograms Katana Wiki</a> (CC BY-SA). Game pictures belong to ucdevs. A fan project, not made by or connected to ucdevs.</div></footer>
 </body></html>
